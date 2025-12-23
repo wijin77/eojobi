@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>어좁이들 | 사장님 전용 친환경 리워드 플랫폼</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">어좁이들🌿</div>
+        <nav>장바구니 | 내 상점 | 마이페이지</nav>
+    </header>
+
+    <div class="container">
+        <section class="dashboard">
+            <div class="stat-card">
+                <h4>누적 구매액</h4>
+                <p id="total-spend">0원</p>
+            </div>
+            <div class="stat-card">
+                <h4>보유 포인트 (1%)</h4>
+                <p id="total-points">0 P</p>
+            </div>
+            <div class="stat-card">
+                <h4>탄소 절감량</h4>
+                <p><span id="total-carbon">0</span> kg</p>
+            </div>
+        </section>
+
+        <section class="cup-banner">
+            <div class="cup-info">
+                <h2>🥤 다회용컵 회수 서비스</h2>
+                <p>현재 매장에 쌓인 컵: <b id="cup-count">0</b> / 100개</p>
+                <progress id="cup-progress" value="0" max="100"></progress>
+                <p id="service-msg" style="font-size: 0.9rem; color: #666; margin-top: 10px;">* 100개가 되면 기사님이 자동 배정됩니다.</p>
+            </div>
+            <button class="action-btn" id="call-btn" onclick="manualCall()">기사님 호출</button>
+        </section>
+
+        <h2 class="section-title">📦 친환경 비품 구매</h2>
+        <div class="product-grid">
+            <div class="card">
+                <div class="card-img">🥤</div>
+                <h3>일회용컵 대체 다회용컵 (50개)</h3>
+                <p class="price">45,000원</p>
+                <p class="reward">탄소 절감: 0.5kg</p>
+                <button class="buy-btn" onclick="buy(45000, 0.5, 50)">구매하기</button>
+            </div>
+            <div class="card">
+                <div class="card-img">🎋</div>
+                <h3>대나무 빨대 (500개)</h3>
+                <p class="price">25,000원</p>
+                <p class="reward">탄소 절감: 0.07kg</p>
+                <button class="buy-btn" onclick="buy(25000, 0.07, 0)">구매하기</button>
+            </div>
+            <div class="card">
+                <div class="card-img">🥡</div>
+                <h3>사탕수수 용기 세트</h3>
+                <p class="price">32,000원</p>
+                <p class="reward">탄소 절감: 0.07kg</p>
+                <button class="buy-btn" onclick="buy(32000, 0.07, 0)">구매하기</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let spend = 0;
+        let points = 0;
+        let carbon = 0;
+        let cups = 0;
+
+        function buy(price, carbonGain, cupGain) {
+            // 금액 및 포인트 계산
+            spend += price;
+            points += price * 0.01;
+            
+            // 탄소 절감량 계산 (소수점 둘째자리까지)
+            carbon = parseFloat((carbon + carbonGain).toFixed(2));
+            
+            // 다회용컵 수량 업데이트
+            cups += cupGain;
+
+            // 화면 업데이트
+            document.getElementById('total-spend').innerText = spend.toLocaleString() + "원";
+            document.getElementById('total-points').innerText = points.toLocaleString() + " P";
+            document.getElementById('total-carbon').innerText = carbon;
+            document.getElementById('cup-count').innerText = cups;
+            document.getElementById('cup-progress').value = cups;
+
+            // 100개 체크 로직
+            if (cups >= 100) {
+                document.getElementById('service-msg').innerText = "✅ 100개가 충족되어 기사님이 배정되었습니다!";
+                document.getElementById('service-msg').style.color = "#2D5A27";
+                document.getElementById('service-msg').style.fontWeight = "bold";
+                alert("축하합니다! 다회용컵 100개 달성으로 기사님 호출 서비스가 활성화되었습니다.");
+            }
+        }
+
+        function manualCall() {
+            if (cups < 100) {
+                alert("다회용컵이 100개 이상 쌓여야 기사님 호출이 가능합니다. (현재: " + cups + "개)");
+            } else {
+                alert("기사님께 호출 신호를 보냈습니다. 24시간 이내에 방문 예정입니다.");
+                cups = 0; // 회수 후 초기화
+                document.getElementById('cup-count').innerText = cups;
+                document.getElementById('cup-progress').value = cups;
+                document.getElementById('service-msg').innerText = "* 100개가 되면 기사님이 자동 배정됩니다.";
+            }
+        }
+    </script>
+</body>
+</html>
